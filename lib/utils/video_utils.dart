@@ -69,7 +69,12 @@ abstract final class VideoUtils {
               (isAudio && disableAudioCDN)) {
             return url;
           }
-          return uri.replace(host: defaultCDNService.host).toString();
+          // Bilibili may hand out relay URLs on non-standard ports (e.g.
+          // mountaintoys:4483). They are served by the official mirror on the
+          // default HTTPS port, so do not carry the relay port over.
+          return uri
+              .replace(host: defaultCDNService.host, port: 443)
+              .toString();
         }
       }
 
@@ -108,7 +113,10 @@ abstract final class VideoUtils {
                   queryParameters: {'url': mcdnTf},
                 ).toString()
         : Uri.parse(mcdnUpgcxcode)
-              .replace(host: defaultCDNService.host ?? CDNService.ali.host)
+              .replace(
+                host: defaultCDNService.host ?? CDNService.ali.host,
+                port: 443,
+              )
               .toString();
   }
 
