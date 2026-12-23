@@ -69,6 +69,28 @@ void main() {
     );
   });
 
+  test('configured mirrors use HTTPS port 443 for relay URLs', () {
+    const relay =
+        'https://example.edge.mountaintoys.cn:4483/upgcxcode/01/video.m4s'
+        '?os=mcdn&upsig=relay-signature';
+    expect(
+      VideoUtils.getCdnUrl([relay], defaultCDNService: CDNService.ali),
+      'https://upos-sz-mirrorali.bilivideo.com/upgcxcode/01/video.m4s'
+      '?os=mcdn&upsig=relay-signature',
+    );
+  });
+
+  test('configured mirrors reset non-default ports when rewriting host', () {
+    const relayMirror =
+        'https://upos-sz-mirrorcoso1.bilivideo.com:4483/upgcxcode/01/video.m4s'
+        '?os=coso1bv&upsig=relay-signature';
+    expect(
+      VideoUtils.getCdnUrl([relayMirror], defaultCDNService: CDNService.ali),
+      'https://upos-sz-mirrorali.bilivideo.com/upgcxcode/01/video.m4s'
+      '?os=coso1bv&upsig=relay-signature',
+    );
+  });
+
   test('Akamai hostname must match exactly', () {
     const lookalike =
         'https://upos-hz-mirrorakam.akamaized.net.example.com/video.m4s';
